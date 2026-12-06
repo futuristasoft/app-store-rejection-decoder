@@ -1,0 +1,137 @@
+[
+  {
+    "keys": [
+      "2.1"
+    ],
+    "title": "Apple says it’s incomplete (Guideline 2.1)",
+    "summary": "The reviewer hit a crash, a login they couldn’t pass, a server that was down, or something unfinished.",
+    "what_to_do_first": "Something stopped the reviewer: a crash, a login they couldn’t get past, a server that was down, or a feature that looked unfinished. Find what they hit, fix it, and give them everything they need to test the whole app. If the heading says “Information Needed”, the reviewer needs answers from you first: reply to each question in App Store Connect.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-2-1"
+  },
+  {
+    "keys": [
+      "4.3"
+    ],
+    "title": "Apple says it’s spam (Guideline 4.3)",
+    "summary": "Apple sees your app as a duplicate: several versions of one app, or one more of a kind the store already has plenty of.",
+    "what_to_do_first": "Apple sees your app as a duplicate: one of several near-identical apps, or one more app of a kind the store already has plenty of. You fix it by making the app clearly different or by consolidating, not by tweaking the icon or screenshots.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-4-3"
+  },
+  {
+    "keys": [
+      "4.2"
+    ],
+    "title": "Apple says it’s too basic (Guideline 4.2)",
+    "summary": "Apple thinks the app is a website in a wrapper, a brochure, or too thin to be worth installing.",
+    "what_to_do_first": "Apple thinks your app is a repackaged website, mostly marketing, or too limited to be useful. Add features that work like an app and that a website can’t offer, make them obvious to the reviewer, and if it’s built from a template, make sure the right company submits it.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-4-2"
+  },
+  {
+    "keys": [
+      "4.1"
+    ],
+    "title": "Apple says it’s a copycat (Guideline 4.1)",
+    "summary": "Your app’s name, icon, look or concept is too close to another app or brand, or it seems to pose as another service.",
+    "what_to_do_first": "Apple thinks your app copies another app or brand, in its name, icon, look or concept, or that it poses as another service. Find which part of 4.1 the message names, take the other brand out of your name, icon and metadata or show written permission to use it, and reply to App Review with what you changed.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-4-1"
+  },
+  {
+    "keys": [
+      "3.1.1"
+    ],
+    "title": "In-app purchase and subscriptions (Guidelines 3.1.1 and 3.1.2)",
+    "summary": "Digital features sold without in-app purchase, a missing Restore button, or a subscription screen that doesn’t say enough.",
+    "what_to_do_first": "If your app unlocks digital features or content, Apple expects in-app purchase. Physical goods and real-world services are the opposite: they must not use it. Add a way to restore purchases, describe subscriptions clearly before people pay, and only show links to buy elsewhere where Apple’s rules for that storefront allow them.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-3-1-1"
+  },
+  {
+    "keys": [
+      "3.1.2"
+    ],
+    "title": "Subscription paywall and links (Guideline 3.1.2)",
+    "summary": "Your subscription screen, free trial wording, restore option or Terms of Use and privacy links don’t meet Apple’s subscription rules.",
+    "what_to_do_first": "Apple wants people to know exactly what they’re paying for before they subscribe. On the paywall, show the subscription’s name, length, what’s included and the full price that will be billed. Add a way to restore purchases. Link your Terms of Use and privacy policy inside the app and in your App Store metadata, then reply to App Review.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-3-1-2"
+  },
+  {
+    "keys": [
+      "5.1.1"
+    ],
+    "title": "Privacy and permissions (Guideline 5.1.1)",
+    "summary": "Permissions, sign-up, account deletion or the privacy policy don’t meet Apple’s privacy rules.",
+    "what_to_do_first": "Apple thinks your app asks for more data or permissions than it needs, doesn’t explain why, makes people sign up too early, or doesn’t let them delete their account. Fix the specific point named in the rejection, and make sure your privacy policy and App Privacy details match what the app really does.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-5-1-1"
+  },
+  {
+    "keys": [
+      "5.1.1(v)"
+    ],
+    "title": "Account deletion (Guideline 5.1.1(v))",
+    "summary": "People can create an account in your app but can’t start deleting it from inside the app.",
+    "what_to_do_first": "Add a clear delete option inside the app, usually in account settings, that removes the account and its personal data. Deactivating isn’t enough, and most apps can’t send people to email, chat or a phone call to finish. Apple does allow confirmation steps and manual processing, as long as you tell people what’s happening.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-5-1-1-v"
+  },
+  {
+    "keys": [
+      "5.1.2"
+    ],
+    "title": "Data use, sharing and tracking (Guideline 5.1.2)",
+    "summary": "Your app shares data or tracks people without the App Tracking Transparency prompt, or your App Privacy answers don’t match what it does.",
+    "what_to_do_first": "Apple wants permission before your app uses or shares personal data, and explicit permission through App Tracking Transparency (ATT) before it tracks anyone. Find what tracks, in your code, SDKs and web views. Then either ask with the ATT prompt and respect a no, or stop tracking and correct your App Privacy answers. Reply to App Review with what changed.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-5-1-2"
+  },
+  {
+    "keys": [
+      "4.8"
+    ],
+    "title": "Sign in with Apple (Guideline 4.8)",
+    "summary": "You offer Google, Facebook or another social login, without an equivalent privacy-focused option such as Sign in with Apple.",
+    "what_to_do_first": "If a third-party or social login sets up someone’s main account in your app, you must also offer an equivalent login service that meets Apple’s three privacy conditions. Sign in with Apple is the obvious choice. Some apps are exempt, including those that only use their own sign-in system.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-4-8"
+  },
+  {
+    "keys": [
+      "2.3"
+    ],
+    "title": "Your App Store listing (Guideline 2.3)",
+    "summary": "Your name, description, screenshots or review notes don’t match what the app really does.",
+    "what_to_do_first": "Something on your App Store listing doesn’t match the app, or breaks a listing rule. Find the numbered part in the rejection, correct that item in App Store Connect, and check the rest of the listing against the same list before you resubmit.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-2-3"
+  },
+  {
+    "keys": [
+      "2.5.2"
+    ],
+    "title": "Downloaded or generated code (Guideline 2.5.2)",
+    "summary": "Apple thinks your app downloads or runs code that adds or changes features after review, or lets people build and run apps inside it.",
+    "what_to_do_first": "Apple wants the app it reviewed to be the app people get. Under 2.5.2, an app may not download, install or run code that adds or changes its features, or the features of other apps. Put new features in a build that goes through review, limit what the app fetches at runtime, explain it in your review notes, then reply to App Review.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-2-5-2"
+  },
+  {
+    "keys": [
+      "1.2"
+    ],
+    "title": "Moderation and user content (Guideline 1.2)",
+    "summary": "People can post or generate content in your app, but it lacks filtering, reporting, blocking or contact details.",
+    "what_to_do_first": "Your app lets people create or share content and is missing at least one of Apple’s four safeguards: filtering objectionable material, reporting with timely responses, blocking abusive users, and published contact information. Add all four, make them easy for the reviewer to find, and have a real process behind them.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-1-2"
+  },
+  {
+    "keys": [
+      "1.5"
+    ],
+    "title": "Support URL and contact details (Guideline 1.5)",
+    "summary": "Your Support URL is broken, generic or behind a login, or the app gives people no easy way to contact you.",
+    "what_to_do_first": "Apple couldn’t find an easy, working way for people to contact you. Publish a public support page with your contact details, link to it from inside the app, enter it as the Support URL in App Store Connect, and reply to App Review. If only the Support URL was wrong, it’s a metadata fix and the same build can go back.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-1-5"
+  },
+  {
+    "keys": [
+      "5.6"
+    ],
+    "title": "Developer Code of Conduct (Guideline 5.6)",
+    "summary": "Apple has concerns about features hidden during review, how you ask for ratings, describe your business or treat customers.",
+    "what_to_do_first": "Guideline 5.6 is Apple’s Developer Code of Conduct. It covers asking for ratings (only through Apple’s own prompt), being accurate about who you are, never manipulating reviews, charts or search, and keeping complaints and refunds low. Find which part the message names, fix the cause, and reply in App Store Connect before you consider an appeal.",
+    "guide_url": "https://futuristasoft.com/app-store-rejection-guideline-5-6"
+  }
+]
