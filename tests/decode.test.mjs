@@ -1,5 +1,5 @@
 // Tests for decoder.js and the files generated with it. Run from the repository folder: node --test
-// Expected results were taken from the live site's decoder, not written by hand.
+// Expected results were taken by running decoder.js, the same file the website uses, and checked by hand.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -77,10 +77,38 @@ test('upper case and repeats; a 2.1 "Information Needed" heading still finds 2.1
   assert.deepEqual(run('Guideline 2.1 - Information Needed'), [['2.1', '2.1', true]]);
 });
 
-test('known limits: a comma before "and", a colon after the word, and digits in brackets', () => {
-  assert.deepEqual(run('Guidelines 2.1, 4.3, and 5.1.1'), [['2.1', '2.1', true], ['4.3', '4.3', true]]);
+test('a comma before "and" or "or" still splits the list', () => {
+  assert.deepEqual(run('Guidelines 2.1, 4.3, and 5.1.1'), [['2.1', '2.1', true], ['4.3', '4.3', true], ['5.1.1', '5.1.1', true]]);
+  assert.deepEqual(run('Guidelines 2.3, or 4.2'), [['2.3', '2.3', true], ['4.2', '4.2', true]]);
+  assert.deepEqual(run('Guidelines 2.1, andromeda 4.3'), [['2.1', '2.1', true]]);
+  assert.deepEqual(run('Guidelines 2.1, AND 4.3'), [['2.1', '2.1', true], ['4.3', '4.3', true]]);
+  // "and" must be a word of its own, and the number must come straight after it
+  assert.deepEqual(run('Guidelines 2.1, and4.3'), [['2.1', '2.1', true]]);
+  assert.deepEqual(run('Guidelines 2.1, and also 4.3'), [['2.1', '2.1', true]]);
+});
+
+test('later items in a list must look like a guideline, so counts and versions are not read as one', () => {
+  assert.deepEqual(run('Guideline 2.1, or 17.0 users'), [['2.1', '2.1', true]]);
+  assert.deepEqual(run('Guideline 2.1 and 3 screenshots'), [['2.1', '2.1', true]]);
+  assert.deepEqual(run('Guideline 5.1.1, and 2 of your apps'), [['5.1.1', '5.1.1', true]]);
+  assert.deepEqual(run('Guideline 2.3.3, and 6.5-inch screenshots'), [['2.3.3', '2.3', false]]);
+  assert.deepEqual(run('Guideline 2.1 and 17.0 users'), [['2.1', '2.1', true]]);
+  assert.deepEqual(run('Guideline 2.1 and 0.5 seconds'), [['2.1', '2.1', true]]);
+  // real guidelines later in a list still count: two-digit parts, four parts, Roman numerals
+  assert.deepEqual(run('Guidelines 2.1, 2.3.10, 4.10 and 5.1.1 (ix)'), [['2.1', '2.1', true], ['2.3.10', '2.3', false], ['4.10', null, false], ['5.1.1(ix)', '5.1.1', true]]);
+  assert.deepEqual(run('Guidelines 2.1 and 3.1.2.1'), [['2.1', '2.1', true], ['3.1.2.1', '3.1.2', false]]);
+  // the first number after the word (one or two digits before the dot) is reported even if it is not a real guideline
+  assert.deepEqual(run('Guidelines 9.9 and 4.3'), [['9.9', null, false], ['4.3', '4.3', true]]);
+});
+
+test('known limits: a colon after the word, digits in brackets, a comma before "&", and numbers shaped like a guideline', () => {
   assert.deepEqual(run('Guideline: 2.1'), []);
   assert.deepEqual(run('Guideline 4.3(1)'), [['4.3', '4.3', true]]);
+  assert.deepEqual(run('Guidelines 2.1, & 4.3'), [['2.1', '2.1', true]]);
+  // 1.2.3 here is a version, but it looks like a guideline, so it is read as one
+  assert.deepEqual(run('Guideline 4.3, and 1.2.3 is affected'), [['4.3', '4.3', true], ['1.2.3', '1.2', false]]);
+  // a number that is not shaped like a guideline ends the list, so anything after it is missed
+  assert.deepEqual(run('Guidelines 2.1, 17.0 and 4.3'), [['2.1', '2.1', true]]);
 });
 
 test('only decode() is exported, and calling it twice gives the same answer', () => {
@@ -90,14 +118,16 @@ test('only decode() is exported, and calling it twice gives the same answer', ()
 });
 
 test('keys can also be given as space-separated strings, as in data-keys', () => {
-  const text = 'Guidelines 2.1, 4.3(a) and 5.1.1 (v), 5.1.3, 9.9';
+  const text = 'Guideline 9.9\nGuidelines 2.1, 4.3(a) and 5.1.1 (v), 5.1.3';
   const asStrings = [...decode(text, groups.map(k => k.join(' ')))].map(([code, r]) => [code, r.index, r.exact]);
   const asArrays = [...decode(text, groups)].map(([code, r]) => [code, r.index, r.exact]);
   assert.deepEqual(asStrings, asArrays);
 });
 
 test('index and keys agree with guidelines.json', () => {
-  for (const [, r] of decode('Guidelines 2.1, 4.3(a), 5.1.1 (v), 5.1.3 and 9.9', groups)) {
+  const found = [...decode('Guideline 9.9\nGuidelines 2.1, 4.3(a), 5.1.1 (v) and 5.1.3', groups).values()];
+  assert.ok(found.some(r => r.index === -1), 'the no-guide case is checked too');
+  for (const r of found) {
     if (r.index === -1) assert.deepEqual(r.keys, []);
     else assert.deepEqual(r.keys, guidelines[r.index].keys);
   }

@@ -94,6 +94,23 @@ test('"Guideline 2.1 - Information Needed" opens the 2.1 guide at what to reply'
   assert.ok(notes(row).some(n => n.includes('Information Needed')));
 });
 
+test('"Information Needed" is found with a letter, any dash, a colon, a line break or nothing between', () => {
+  const opensAtReply = text => rows(openDemo().decode(text))[0].querySelector('a').getAttribute('href') === `${guideFor('2.1').guide_url}#information-needed`;
+  for (const text of ['Guideline 2.1(a) - Information Needed', 'guideline 2.1 (a) - information needed', 'Guideline 2.1 – Information Needed',
+    'Guideline 2.1 — Information Needed', 'Guideline 2.1: Information Needed', 'Guideline 2.1\n\nInformation Needed', 'Guideline 2.1 Information Needed']) {
+    assert.ok(opensAtReply(text), text);
+  }
+  for (const text of ['Guideline 2.1 -- Information Needed', 'Guideline 2.1 - Performance - Information Needed later']) {
+    assert.ok(!opensAtReply(text), text);
+  }
+});
+
+test('a long run of spaces after "Guideline 2.1" stays fast', () => {
+  const start = Date.now();
+  openDemo().decode('Guideline 2.1' + ' '.repeat(5000) + 'Information');
+  assert.ok(Date.now() - start < 1000, `${Date.now() - start} ms`);
+});
+
 test('a plain 2.1 rejection links to the top of the guide, with no note', () => {
   const [row] = rows(openDemo().decode('Guideline 2.1 - Performance - App Completeness'));
   assert.equal(row.querySelector('a').getAttribute('href'), guideFor('2.1').guide_url);

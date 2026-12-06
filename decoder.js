@@ -6,7 +6,10 @@
   // Apple writes "Guideline 4.3(a) - Design - Spam"; people also paste "guideline 2.1", "5.1.1 (v)"
   // or a list such as "Guidelines 2.1, 4.3(a) and 5.1.1"
   const ONE = String.raw`\d{1,2}(?:\.\d+){0,3}(?!\d)\s*(?:\(\s*[a-z]{1,4}\s*\))?`;
-  const LIST = new RegExp(String.raw`guidelines?\s+(${ONE}(?:\s*(?:,|&|\band\b|\bor\b)\s*${ONE})*)`, 'gi');
+  // Later items in a list must look like a guideline (1.x to 5.x), so "2.1 and 17.0 users" is only 2.1
+  const NEXT = String.raw`[1-5](?:\.\d+){1,3}\s*(?:\(\s*[a-z]{1,4}\s*\))?`;
+  // A comma may be followed by "and" or "or" ("Guidelines 2.1, 4.3, and 5.1.1")
+  const LIST = new RegExp(String.raw`guidelines?\s+(${ONE}(?:\s*(?:,(?:\s*(?:and|or)\b)?|&|\band\b|\bor\b)\s*${NEXT})*)`, 'gi');
   const PATTERN = /(\d{1,2}(?:\.\d+){0,3})(?!\d)\s*(?:\(\s*([a-z]{1,4})\s*\))?/gi;
   const codes = text => [...text.matchAll(LIST)].flatMap(l => [...l[1].matchAll(PATTERN)]);
 
@@ -81,8 +84,9 @@
       ? 'Apple’s message names 1 guideline:'
       : `Apple’s message names ${found.size} guidelines. Fix them all before you resubmit:`));
     const ul = el('ul', 'guide-list dec-found');
-    // "Guideline 2.1 - Information Needed" asks questions rather than reporting a bug
-    const infoNeeded = /guideline\s+2\.1\s*(?:\(\s*[a-z]{1,4}\s*\))?\s*[-\u2013\u2014:]?\s*information needed/i.test(text);
+    // "Guideline 2.1 - Information Needed" asks questions rather than reporting a bug. Written so a
+    // long run of spaces after 2.1 can't make it slow.
+    const infoNeeded = /guideline\s+2\.1(?:\s*\(\s*[a-z]{1,4}\s*\))?\s*(?:[-\u2013\u2014:]\s*)?information needed/i.test(text);
     for (const [code, { li, exact }] of found) {
       const row = el('li', 'dec-item');
       row.append(el('p', 'dec-code mono', `Guideline ${code}`));

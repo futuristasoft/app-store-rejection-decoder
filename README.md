@@ -7,8 +7,8 @@ This is the open-source copy of the free tool at [futuristasoft.com/app-store-re
 ## What it does
 
 - Finds guideline numbers that come straight after the word “Guideline” or “Guidelines”, in any letter case, such as 2.1, 2.5.2 or 4.3(a). The part in brackets can be letters or a Roman numeral, such as (a) or (v), with or without a space before it, so 5.1.1(v) and 5.1.1 (v) both work.
-- Splits lists joined by commas, “and”, “or” or “&”, such as “Guidelines 2.1, 4.3(a) and 5.1.1 (v)”, into each guideline. A comma followed by “and” or “or” ends the list early, so “Guidelines 2.1, 4.3, and 5.1.1” finds only 2.1 and 4.3.
-- Ignores numbers that don’t follow the word, so version numbers such as 1.2.3 are not read as guidelines.
+- Splits lists joined by commas, “and”, “or” or “&”, including a comma before “and” or “or”, such as “Guidelines 2.1, 4.3(a), and 5.1.1 (v)”, into each guideline.
+- Ignores numbers that don’t follow the word, so version numbers such as 1.2.3 elsewhere in the message are not read as guidelines. In a list, each number after the first must look like a guideline (1.x to 5.x), so “Guideline 2.1 and 17.0 users” finds only 2.1. Known limits: a version written like a guideline straight after “and” in a list, such as “Guideline 4.3 and 1.2.3”, is read as one, and a colon after the word or a comma before “&” stops the match.
 - For each guideline, shows a short summary, what to do first and a link to the full guide. A lettered part such as 4.3(a) uses the 4.3 guide, unless it has a guide of its own, as 5.1.1(v) does. If there is no guide for that number, it shows the closest one and says so. If none is close, it says there is no guide for it yet.
 - On the demo page, if the message has Apple’s heading “Guideline 2.1 - Information Needed”, the link to the 2.1 guide opens at the section on what to reply.
 
