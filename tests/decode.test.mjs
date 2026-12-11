@@ -143,7 +143,7 @@ test('guidelines.json has every field for every guide', () => {
       assert.ok(g[f].length > 0, f);
       assert.doesNotMatch(g[f], /<[a-z/]|&[a-z#0-9]+;/i, f);
     }
-    assert.match(g.guide_url, /^https:\/\/futuristasoft\.com\/[a-z0-9-]+$/);
+    assert.match(g.guide_url, /^https:\/\/futuristasoft\.com\/[a-z0-9-]+\?utm_source=github&utm_campaign=decoder$/);
   }
 });
 
@@ -151,7 +151,8 @@ test('the demo page lists the same guides as guidelines.json', () => {
   const page = read('index.html');
   const cards = [...page.matchAll(/<li class="dec-item" data-keys="([^"]+)">\s*<a href="([^"]+)">/g)];
   assert.deepEqual(cards.map(m => m[1]), guidelines.map(g => g.keys.join(' ')));
-  assert.deepEqual(cards.map(m => m[2]), guidelines.map(g => g.guide_url));
+  // A browser decodes &amp; in an attribute, so compare the decoded address
+  assert.deepEqual(cards.map(m => m[2].replace(/&amp;/g, '&')), guidelines.map(g => g.guide_url));
   for (const id of ['decoderInput', 'decoderGo', 'decoderClear', 'decoderResult', 'decoderList']) assert.match(page, new RegExp(`id="${id}"`));
 });
 
@@ -192,7 +193,7 @@ test('the demo page sends the reply link to futuristasoft.com, not to a local fi
   const page = read('index.html');
   const m = page.match(/<div class="checker-result" id="decoderResult" data-reply-href="([^"]+)"/);
   assert.ok(m, 'decoderResult has data-reply-href');
-  assert.equal(m[1], 'https://futuristasoft.com/app-store-rejection-reply-and-appeal');
+  assert.equal(m[1], 'https://futuristasoft.com/app-store-rejection-reply-and-appeal?utm_source=github&amp;utm_campaign=decoder');
 });
 
 test('the text box opts out of spell check and autofill', () => {

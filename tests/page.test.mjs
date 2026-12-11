@@ -56,7 +56,7 @@ function openDemo() {
   const cardRe = /<li class="dec-item" data-keys="([^"]+)">\s*<a href="([^"]+)"><b>(.*?)<\/b><span>(.*?)<\/span><\/a>\s*<p class="dec-first"><b>What to do first:<\/b> (.*?)<\/p>\s*<\/li>/g;
   const items = [...page.matchAll(cardRe)].map(([, keys, href, title, summary, first]) => {
     const li = el('li', [
-      el('a', [el('b', [unescape(title)]), el('span', [unescape(summary)])], { href }),
+      el('a', [el('b', [unescape(title)]), el('span', [unescape(summary)])], { href: unescape(href) }),
       el('p', [el('b', ['What to do first:']), ` ${unescape(first)}`]),
     ]);
     li.className = 'dec-item';
@@ -120,7 +120,7 @@ test('a plain 2.1 rejection links to the top of the guide, with no note', () => 
 test('every result ends with a link to the reply and appeal guide on futuristasoft.com', () => {
   const result = openDemo().decode('Guidelines 2.1, 4.3(a) and 5.1.1 (v)');
   const links = result.querySelectorAll('a');
-  assert.equal(links.at(-1).getAttribute('href'), 'https://futuristasoft.com/app-store-rejection-reply-and-appeal');
+  assert.equal(links.at(-1).getAttribute('href'), 'https://futuristasoft.com/app-store-rejection-reply-and-appeal?utm_source=github&utm_campaign=decoder');
   assert.equal(rows(result).length, 3);
 });
 

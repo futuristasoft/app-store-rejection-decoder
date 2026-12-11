@@ -2,7 +2,7 @@
 
 Paste the rejection message from Apple’s App Review and see which guidelines it names, what each one usually means and what to fix first.
 
-This is the open-source copy of the free tool at [futuristasoft.com/app-store-rejection-decoder](https://futuristasoft.com/app-store-rejection-decoder). You can read it, run it offline and test it. It is one small JavaScript file with no dependencies, plus the guide data as JSON, a demo page that runs without a server, and tests. It is released under the MIT licence.
+This is the open-source copy of the free tool at [futuristasoft.com/app-store-rejection-decoder](https://futuristasoft.com/app-store-rejection-decoder?utm_source=github&utm_campaign=decoder). You can read it, run it offline and test it. It is one small JavaScript file with no dependencies, plus the guide data as JSON, a demo page that runs without a server, and tests. It is released under the MIT licence.
 
 ## What it does
 
@@ -29,7 +29,7 @@ The decoder runs entirely in your browser. It sends nothing anywhere and saves n
 2. Open index.html in your browser, for example by double-clicking it. You don’t need a server.
 3. Paste Apple’s message and press “Decode the message”.
 
-Or use the live tool at [futuristasoft.com/app-store-rejection-decoder](https://futuristasoft.com/app-store-rejection-decoder).
+Or use the live tool at [futuristasoft.com/app-store-rejection-decoder](https://futuristasoft.com/app-store-rejection-decoder?utm_source=github&utm_campaign=decoder).
 
 ## Use it in your own code
 
@@ -63,23 +63,23 @@ In the same order as guidelines.json, so the first row is index 0.
 
 | Guideline | Guide |
 | --- | --- |
-| 2.1 | [Apple says it’s incomplete (Guideline 2.1)](https://futuristasoft.com/app-store-rejection-guideline-2-1) |
-| 4.3 | [Apple says it’s spam (Guideline 4.3)](https://futuristasoft.com/app-store-rejection-guideline-4-3) |
-| 4.2 | [Apple says it’s too basic (Guideline 4.2)](https://futuristasoft.com/app-store-rejection-guideline-4-2) |
-| 4.1 | [Apple says it’s a copycat (Guideline 4.1)](https://futuristasoft.com/app-store-rejection-guideline-4-1) |
-| 3.1.1 | [In-app purchase and subscriptions (Guidelines 3.1.1 and 3.1.2)](https://futuristasoft.com/app-store-rejection-guideline-3-1-1) |
-| 3.1.2 | [Subscription paywall and links (Guideline 3.1.2)](https://futuristasoft.com/app-store-rejection-guideline-3-1-2) |
-| 5.1.1 | [Privacy and permissions (Guideline 5.1.1)](https://futuristasoft.com/app-store-rejection-guideline-5-1-1) |
-| 5.1.1(v) | [Account deletion (Guideline 5.1.1(v))](https://futuristasoft.com/app-store-rejection-guideline-5-1-1-v) |
-| 5.1.2 | [Data use, sharing and tracking (Guideline 5.1.2)](https://futuristasoft.com/app-store-rejection-guideline-5-1-2) |
-| 4.8 | [Sign in with Apple (Guideline 4.8)](https://futuristasoft.com/app-store-rejection-guideline-4-8) |
-| 2.3 | [Your App Store listing (Guideline 2.3)](https://futuristasoft.com/app-store-rejection-guideline-2-3) |
-| 2.5.2 | [Downloaded or generated code (Guideline 2.5.2)](https://futuristasoft.com/app-store-rejection-guideline-2-5-2) |
-| 1.2 | [Moderation and user content (Guideline 1.2)](https://futuristasoft.com/app-store-rejection-guideline-1-2) |
-| 1.5 | [Support URL and contact details (Guideline 1.5)](https://futuristasoft.com/app-store-rejection-guideline-1-5) |
-| 5.6 | [Developer Code of Conduct (Guideline 5.6)](https://futuristasoft.com/app-store-rejection-guideline-5-6) |
+| 2.1 | [Apple says it’s incomplete (Guideline 2.1)](https://futuristasoft.com/app-store-rejection-guideline-2-1?utm_source=github&utm_campaign=decoder) |
+| 4.3 | [Apple says it’s spam (Guideline 4.3)](https://futuristasoft.com/app-store-rejection-guideline-4-3?utm_source=github&utm_campaign=decoder) |
+| 4.2 | [Apple says it’s too basic (Guideline 4.2)](https://futuristasoft.com/app-store-rejection-guideline-4-2?utm_source=github&utm_campaign=decoder) |
+| 4.1 | [Apple says it’s a copycat (Guideline 4.1)](https://futuristasoft.com/app-store-rejection-guideline-4-1?utm_source=github&utm_campaign=decoder) |
+| 3.1.1 | [In-app purchase and subscriptions (Guidelines 3.1.1 and 3.1.2)](https://futuristasoft.com/app-store-rejection-guideline-3-1-1?utm_source=github&utm_campaign=decoder) |
+| 3.1.2 | [Subscription paywall and links (Guideline 3.1.2)](https://futuristasoft.com/app-store-rejection-guideline-3-1-2?utm_source=github&utm_campaign=decoder) |
+| 5.1.1 | [Privacy and permissions (Guideline 5.1.1)](https://futuristasoft.com/app-store-rejection-guideline-5-1-1?utm_source=github&utm_campaign=decoder) |
+| 5.1.1(v) | [Account deletion (Guideline 5.1.1(v))](https://futuristasoft.com/app-store-rejection-guideline-5-1-1-v?utm_source=github&utm_campaign=decoder) |
+| 5.1.2 | [Data use, sharing and tracking (Guideline 5.1.2)](https://futuristasoft.com/app-store-rejection-guideline-5-1-2?utm_source=github&utm_campaign=decoder) |
+| 4.8 | [Sign in with Apple (Guideline 4.8)](https://futuristasoft.com/app-store-rejection-guideline-4-8?utm_source=github&utm_campaign=decoder) |
+| 2.3 | [Your App Store listing (Guideline 2.3)](https://futuristasoft.com/app-store-rejection-guideline-2-3?utm_source=github&utm_campaign=decoder) |
+| 2.5.2 | [Downloaded or generated code (Guideline 2.5.2)](https://futuristasoft.com/app-store-rejection-guideline-2-5-2?utm_source=github&utm_campaign=decoder) |
+| 1.2 | [Moderation and user content (Guideline 1.2)](https://futuristasoft.com/app-store-rejection-guideline-1-2?utm_source=github&utm_campaign=decoder) |
+| 1.5 | [Support URL and contact details (Guideline 1.5)](https://futuristasoft.com/app-store-rejection-guideline-1-5?utm_source=github&utm_campaign=decoder) |
+| 5.6 | [Developer Code of Conduct (Guideline 5.6)](https://futuristasoft.com/app-store-rejection-guideline-5-6?utm_source=github&utm_campaign=decoder) |
 
-All our App Store rejection guides: [futuristasoft.com/app-store-rejection](https://futuristasoft.com/app-store-rejection).
+All our App Store rejection guides: [futuristasoft.com/app-store-rejection](https://futuristasoft.com/app-store-rejection?utm_source=github&utm_campaign=decoder).
 
 ## How this repository is kept up to date
 
